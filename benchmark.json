@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "name": "hqcsmash",
+  "tracks": [
+    {
+      "name": "qcsd-keyrec",
+      "description": "Recover the low-weight secret of a quasi-cyclic syndrome-decoding (QCSD) instance in HQC key form, s = x + h*y over F2[X]/(X^n-1). Score is the log2 ISD difficulty of the hardest instance solved; climb the ladder of increasing n.",
+      "category": "cryptanalysis",
+      "mode": "pareto",
+      "promotionMode": "manual",
+      "direction": "+",
+      "objectives": [
+        {
+          "name": "difficulty",
+          "direction": "+"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {},
+        "validity": {}
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 262144,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2,
+        "artifactArchive": {
+          "prefixes": [
+            "llmv-",
+            "verifier-"
+          ]
+        }
+      },
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": false
+      }
+    }
+  ]
+}

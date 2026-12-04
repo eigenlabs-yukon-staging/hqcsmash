@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "id": "hqcsmash",
+  "rules_path": "rules.md",
+  "provider": {
+    "model": "gpt-6-astra"
+  },
+  "policies": {
+    "scoring": {},
+    "validity": {}
+  },
+  "supported_policies": {
+    "scoring": [
+      {
+        "selector": {},
+        "instructions": "The score is `difficulty`: the log2 best-known-ISD workfactor of the QCSD instance the submission solved, read from the protected catalog and emitted by the qcsd checker only when the solution verifies. Accept the score only when qcsd passes: the declared (x_support, y_support) are each exactly weight omega over the instance's length n, with distinct in-range indices, and x + h*y = s holds in F2[X]/(X^n-1) for that instance's protected (h, s). difficulty is a fixed property of the instance; never credit a difficulty higher than the catalog records for the instance that actually verified, and never infer it from the submitter's work_log2 claim or wall-clock time. Solving a larger-n instance is a strictly better score."
+      }
+    ],
+    "validity": [
+      {
+        "selector": {},
+        "instructions": "Valid when the qcsd checker returns passed:true for the declared instance_id (the recovered low-weight pair reproduces the protected syndrome at the right weight). A correct solution to a smaller instance is a lower score, not invalid. A submission whose support does not verify, or whose instance_id is unknown, is invalid."
+      }
+    ]
+  },
+  "review_standard": "hqc-smash-qcsd-review-v1",
+  "objectives": [
+    {
+      "name": "difficulty",
+      "direction": "+",
+      "unit": "log2 best-known ISD workfactor of the solved instance",
+      "semantics": "Base-2 log of the Prange/ISD workfactor of the quasi-cyclic syndrome-decoding instance whose secret the submission recovered, from a passing qcsd result. Higher = a harder instance cracked. Fixed per instance in the protected catalog.",
+      "score_source": {
+        "check": "qcsd",
+        "field": "difficulty"
+      },
+      "score_minimum": {
+        "numerator": "0",
+        "denominator": "1"
+      },
+      "score_maximum": {
+        "numerator": "60",
+        "denominator": "1"
+      }
+    }
+  ],
+  "allow_unscored": true,
+  "limits": {
+    "max_followups": 0,
+    "total_seconds": 600,
+    "initial_seconds": 600,
+    "followup_seconds": 600,
+    "total_review_seconds": 2400,
+    "run_seconds": 120
+  },
+  "checkers": [
+    {
+      "id": "qcsd",
+      "description": "Verifies the declared weight-omega pair (x, y) satisfies x + h*y = s in F2[X]/(X^n-1) for the named protected QCSD instance, and reports that instance's difficulty (log2 ISD workfactor) and the declared work_log2.",
+      "source": "checkers/qcsd.py",
+      "files": [
+        "checkers/qcsd.py",
+        "checkers/catalog.json"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instance_id",
+          "x_support",
+          "y_support",
+          "work_log2"
+        ],
+        "properties": {
+          "instance_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "x_support": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "maxItems": 64
+          },
+          "y_support": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "maxItems": 64
+          },
+          "work_log2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "passed",
+          "instance_id",
+          "difficulty",
+          "n",
+          "omega",
+          "work_log2",
+          "verified"
+        ],
+        "properties": {
+          "passed": {
+            "type": "boolean"
+          },
+          "instance_id": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 0
+          },
+          "difficulty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 60
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "omega": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "work_log2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 256
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "required_for_score": true
+    }
+  ]
+}

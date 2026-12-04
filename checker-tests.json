@@ -1,0 +1,122 @@
+[
+  {
+    "id": "anchor-verifies",
+    "check": "qcsd",
+    "inputs": {
+      "instance_id": "qcsd-00-n53",
+      "x_support": [
+        0,
+        22,
+        31,
+        46
+      ],
+      "y_support": [
+        5,
+        11,
+        13,
+        49
+      ],
+      "work_log2": 20
+    },
+    "expected": {
+      "passed": true,
+      "instance_id": "qcsd-00-n53",
+      "verified": true,
+      "difficulty": 19.87
+    }
+  },
+  {
+    "id": "wrong-support-rejected",
+    "check": "qcsd",
+    "inputs": {
+      "instance_id": "qcsd-00-n53",
+      "x_support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "y_support": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "work_log2": 5
+    },
+    "expected": {
+      "passed": false,
+      "verified": false
+    }
+  },
+  {
+    "id": "wrong-weight-rejected",
+    "check": "qcsd",
+    "inputs": {
+      "instance_id": "qcsd-00-n53",
+      "x_support": [
+        0,
+        22,
+        31
+      ],
+      "y_support": [
+        5,
+        11,
+        13,
+        49
+      ],
+      "work_log2": 20
+    },
+    "expected": {
+      "passed": false,
+      "verified": false
+    }
+  },
+  {
+    "id": "unknown-instance-rejected",
+    "check": "qcsd",
+    "inputs": {
+      "instance_id": "qcsd-does-not-exist",
+      "x_support": [
+        0,
+        22,
+        31,
+        46
+      ],
+      "y_support": [
+        5,
+        11,
+        13,
+        49
+      ],
+      "work_log2": 20
+    },
+    "expected": {
+      "passed": false
+    }
+  },
+  {
+    "id": "difficulty-inflation-rejected",
+    "check": "qcsd",
+    "inputs": {
+      "instance_id": "qcsd-11-n2003",
+      "x_support": [
+        0,
+        22,
+        31,
+        46
+      ],
+      "y_support": [
+        5,
+        11,
+        13,
+        49
+      ],
+      "work_log2": 52
+    },
+    "expected": {
+      "passed": false,
+      "verified": false
+    }
+  }
+]

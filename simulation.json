@@ -1,0 +1,18 @@
+{
+  "initial_results": [
+    { "passed": true, "instance_id": "qcsd-00-n53", "difficulty": 19.87, "n": 53, "omega": 4, "work_log2": 20, "verified": true }
+  ],
+  "initial_decision": {
+    "kind": "judgment",
+    "requests": [],
+    "judgment": {
+      "valid": true,
+      "scores": [19.87],
+      "reason": "The declared weight-4 pair (x,y) satisfies x + h*y = s in F2[X]/(X^53-1) for protected instance qcsd-00-n53, so the qcsd checker passes (verified: true). The scored objective difficulty = 19.87 is the instance's log2 ISD workfactor, read from the protected catalog. This is the public anchor at the foot of the ladder.",
+      "evidence_refs": [ "run:initial:0", "source:proof.md" ],
+      "review_standard": "hqc-smash-qcsd-review-v1"
+    }
+  },
+  "followup_results": [],
+  "final_decision": null
+}

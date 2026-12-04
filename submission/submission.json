@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "title": "Anchor: recover the secret of QCSD instance qcsd-00-n53",
+  "claims": [
+    {
+      "statement": "The weight-4 pair (x,y) with the declared supports satisfies x + h*y = s in F2[X]/(X^53-1) for protected instance qcsd-00-n53, so it is a valid QCSD secret for that instance. The scored objective `difficulty` is the instance's log2 ISD workfactor (19.87), a fixed property of the instance read from the protected catalog; it is not a claim about the attack's own cost. The declared work_log2 reports the enumeration cost of the Prange/ISD search that found this pair.",
+      "score": {
+        "numerator": "20",
+        "denominator": "1"
+      },
+      "evidence": [
+        "proof.md"
+      ]
+    }
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "qcsd",
+      "inputs": {
+        "instance_id": "qcsd-00-n53",
+        "x_support": [
+          0,
+          22,
+          31,
+          46
+        ],
+        "y_support": [
+          5,
+          11,
+          13,
+          49
+        ],
+        "work_log2": 20
+      }
+    }
+  ]
+}
